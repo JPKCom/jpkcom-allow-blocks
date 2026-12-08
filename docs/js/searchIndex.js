@@ -31,10 +31,20 @@ Search.appendIndex(
             "summary": "Turn\u0020a\u0020Throwable\u0020out\u0020of\u0020the\u0020callback\u0020into\u0020a\u0020WP_Error.",
             "url": "namespaces/default.html#function_jpkcom_allow_blocks_ability_boundary"
         },                {
+            "fqsen": "\\jpkcom_allow_blocks_ability_capability_name\u0028\u0029",
+            "name": "jpkcom_allow_blocks_ability_capability_name",
+            "summary": "Capability\u0020required\u0020to\u0020run\u0020an\u0020ability,\u0020after\u0020the\u0020filter.",
+            "url": "namespaces/default.html#function_jpkcom_allow_blocks_ability_capability_name"
+        },                {
             "fqsen": "\\jpkcom_allow_blocks_ability_capability\u0028\u0029",
             "name": "jpkcom_allow_blocks_ability_capability",
             "summary": "Check\u0020the\u0020capability\u0020required\u0020to\u0020run\u0020the\u0020ability.",
             "url": "namespaces/default.html#function_jpkcom_allow_blocks_ability_capability"
+        },                {
+            "fqsen": "\\jpkcom_allow_blocks_ability_required_capabilities\u0028\u0029",
+            "name": "jpkcom_allow_blocks_ability_required_capabilities",
+            "summary": "Capabilities\u0020the\u0020ability\u0020declares\u0020as\u0020\u0060required_capabilities\u0060\u0020\u0028WordPress\u00207.2\u0029.",
+            "url": "namespaces/default.html#function_jpkcom_allow_blocks_ability_required_capabilities"
         },                {
             "fqsen": "\\jpkcom_allow_blocks_ability_meta\u0028\u0029",
             "name": "jpkcom_allow_blocks_ability_meta",
