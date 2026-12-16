@@ -68,10 +68,9 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .claude/*
 
 # phpDocumentor
-# docs/ holds generated API documentation and is rebuilt on every release, so it
-# stays out of git - except docs/superpowers/, which holds hand-written design
-# specs. Both are excluded from the release ZIP by .github/workflows/release.yml.
+# docs/ holds generated API documentation, rebuilt on every release, and internal
+# design notes (docs/superpowers/). Neither belongs in this public repository; the
+# release ZIP leaves docs/ out as well (.github/workflows/release.yml).
 .phpdoc/
-docs/*
-!docs/superpowers/
+docs/
 phpDocumentor.phar
