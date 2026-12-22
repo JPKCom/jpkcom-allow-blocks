@@ -2,122 +2,122 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: JPKCom Allow Blocks 3.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jpkcom-allow-blocks\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-11T13:57:26+02:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-22T10:07:02+00:00\n"
+"Project-Id-Version: JPKCom Allow Block Types 3.1.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jpkcom-allow-blocks\n"
 "X-Domain: jpkcom-allow-blocks\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: jpkcom-allow-blocks.php
+#: jpkcom-allow-blocks.php:3
 msgid "JPKCom Allow Block Types"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: jpkcom-allow-blocks.php
+#: jpkcom-allow-blocks.php:4
 msgid "https://github.com/JPKCom/jpkcom-allow-blocks"
 msgstr ""
 
 #. Description of the plugin
-#: jpkcom-allow-blocks.php
+#: jpkcom-allow-blocks.php:5
 msgid "Only allow certain types of blocks in Gutenberg for non admins."
 msgstr ""
 
 #. Author of the plugin
-#: jpkcom-allow-blocks.php
+#: jpkcom-allow-blocks.php:7
 msgid "Jean Pierre Kolb <jpk@jpkc.com>"
 msgstr ""
 
 #. Author URI of the plugin
-#: jpkcom-allow-blocks.php
+#: jpkcom-allow-blocks.php:8
 msgid "https://www.jpkc.com"
 msgstr ""
 
-#: includes/abilities.php:162
+#: includes/abilities.php:182
 msgid "The block restriction settings on this site could not be read. This is a condition on the site, not a problem with the request, so repeating the call unchanged will not help; the details are in the site error log."
 msgstr ""
 
 #. translators: 1: comma-separated rejected keys, 2: comma-separated accepted keys.
-#: includes/abilities.php:320
+#: includes/abilities.php:397
 #, php-format
 msgid "Unknown input key: %1$s. This ability accepts: %2$s. A key it does not declare is never read, so the request would be answered as though that key had not been sent."
 msgstr ""
 
-#: includes/abilities.php:322
+#: includes/abilities.php:399
 msgid "no input at all"
 msgstr ""
 
-#: includes/abilities.php:362
+#: includes/abilities.php:439
 msgid "This ability takes no parameters. Call it with no input at all."
 msgstr ""
 
-#: includes/abilities.php:491
+#: includes/abilities.php:568
 msgid "List the blocks you may insert"
 msgstr ""
 
-#: includes/abilities.php:492
+#: includes/abilities.php:569
 msgid "Returns which blocks the calling user may actually insert in the block editor on this site, and how the restriction is configured for each role. The answer is produced by the same filter the editor is handed, so it cannot disagree with what the editor will accept. Note that a user's blocked set is the INTERSECTION across their roles - someone holding two roles is blocked only from what both roles block, and a single role with an empty list lifts the restriction entirely."
 msgstr ""
 
-#: includes/abilities.php:512
+#: includes/abilities.php:589
 msgid "True when the calling user is exempt from the restriction entirely. The default exemption is the manage_options capability, and a site can move it with a filter, so do not infer this from the role list."
 msgstr ""
 
-#: includes/abilities.php:513
+#: includes/abilities.php:590
 msgid "Role slugs of the calling user, empty when there is no user."
 msgstr ""
 
-#: includes/abilities.php:514
+#: includes/abilities.php:591
 msgid "True when the calling user is actually restricted right now. False either because they are exempt or because nothing is blocked for their role combination."
 msgstr ""
 
-#: includes/abilities.php:515
+#: includes/abilities.php:592
 msgid "How many block types this site knows altogether, so the allowed list can be read as a proportion."
 msgstr ""
 
-#: includes/abilities.php:516
+#: includes/abilities.php:593
 msgid "The block names the calling user may insert. This is what the editor is handed, not a re-derivation of the settings."
 msgstr ""
 
-#: includes/abilities.php:517
+#: includes/abilities.php:594
 msgid "The block names the calling user may not insert. Inserting one of these produces content the editor will refuse."
 msgstr ""
 
-#: includes/abilities.php:520
+#: includes/abilities.php:597
 msgid "How the restriction is CONFIGURED per role. This is the stored configuration, not an evaluated result for any user: a user holding several roles gets the intersection, and an exempt user gets everything regardless of what is listed here."
 msgstr ""
 
-#: includes/abilities.php:524
+#: includes/abilities.php:601
 msgid "Role slug."
 msgstr ""
 
-#: includes/abilities.php:525
+#: includes/abilities.php:602
 msgid "Block names blocked for this role."
 msgstr ""
 
-#: includes/abilities.php:526
+#: includes/abilities.php:603
 msgid "How many entries the blocked list holds, including any that no longer exist on this site."
 msgstr ""
 
-#: includes/abilities.php:527
+#: includes/abilities.php:604
 msgid "How many of the block types this site knows would remain for a user holding only this role."
 msgstr ""
 
-#: includes/abilities.php:531
+#: includes/abilities.php:608
 msgid "Locale this answer was read in."
 msgstr ""
 
-#: includes/abilities.php:574
+#: includes/abilities.php:651
 msgid "JPKCom Content"
 msgstr ""
 
-#: includes/abilities.php:575
+#: includes/abilities.php:652
 msgid "Read-only access to content managed by the JPKCom content plugins."
 msgstr ""
 
@@ -192,115 +192,134 @@ msgstr ""
 msgid "The file has no roles to import."
 msgstr ""
 
-#: includes/admin-page.php:345
-#: includes/admin-page.php:703
-#: includes/admin-page.php:704
+#. translators: %d: value of the PHP setting max_input_vars.
+#: includes/admin-page.php:325
+#, php-format
+msgid "Nothing was saved: the form reached the server incomplete. This server accepts at most %d form fields (PHP setting max_input_vars). Please turn on JavaScript for this page, or raise the setting, and try again."
+msgstr ""
+
+#: includes/admin-page.php:328
+msgid "Nothing was saved: the submitted block permissions could not be read. Please reload the page and try again."
+msgstr ""
+
+#: includes/admin-page.php:373
+#: includes/admin-page.php:854
+#: includes/admin-page.php:855
 msgid "Block permissions"
 msgstr ""
 
-#: includes/admin-page.php:347
+#: includes/admin-page.php:375
 msgid "Choose which blocks each role may insert. Administrators always have every block."
 msgstr ""
 
-#: includes/admin-page.php:351
+#: includes/admin-page.php:379
 msgid "Block permissions saved."
 msgstr ""
 
-#: includes/admin-page.php:357
+#: includes/admin-page.php:385
 msgid "Block permissions imported."
 msgstr ""
 
 #. translators: %d: number of invalid entries found in the imported file.
-#: includes/admin-page.php:373
+#: includes/admin-page.php:401
 #, php-format
 msgid "%d entry in the file was invalid and was ignored."
 msgid_plural "%d entries in the file were invalid and were ignored."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-page.php:403
+#. translators: %d: value of the PHP setting max_input_vars.
+#: includes/admin-page.php:456
+#, php-format
+msgid "This page has more form fields than the server accepts (PHP setting max_input_vars: %d). Without JavaScript the changes may be refused."
+msgstr ""
+
+#: includes/admin-page.php:470
 msgid "Search blocks"
 msgstr ""
 
-#: includes/admin-page.php:404
+#: includes/admin-page.php:471
 msgid "Search blocks…"
 msgstr ""
 
-#: includes/admin-page.php:408
-#: includes/admin-page.php:446
+#: includes/admin-page.php:475
+#: includes/admin-page.php:514
 msgid "Category"
 msgstr ""
 
-#: includes/admin-page.php:410
+#: includes/admin-page.php:477
 msgid "All categories"
 msgstr ""
 
-#: includes/admin-page.php:421
+#: includes/admin-page.php:488
 msgid "Show roles that cannot edit posts"
 msgstr ""
 
-#: includes/admin-page.php:440
-#: includes/admin-page.php:493
+#: includes/admin-page.php:508
+#: includes/admin-page.php:561
 msgid "Save changes"
 msgstr ""
 
-#: includes/admin-page.php:445
+#: includes/admin-page.php:513
 msgid "Block"
 msgstr ""
 
-#: includes/admin-page.php:459
+#: includes/admin-page.php:527
 msgid "Not currently registered on this site."
 msgstr ""
 
-#: includes/admin-page.php:460
+#: includes/admin-page.php:528
 msgid "Unregistered"
 msgstr ""
 
-#: includes/admin-page.php:464
+#: includes/admin-page.php:532
 msgid "Forget this block"
 msgstr ""
 
 #. translators: 1: block title, 2: role name.
-#: includes/admin-page.php:476
+#: includes/admin-page.php:544
 #, php-format
 msgid "Allow %1$s for %2$s"
 msgstr ""
 
-#: includes/admin-page.php:496
+#: includes/admin-page.php:566
 msgid "Import and export"
 msgstr ""
 
-#: includes/admin-page.php:502
+#: includes/admin-page.php:572
 msgid "Export"
 msgstr ""
 
-#: includes/admin-page.php:508
+#: includes/admin-page.php:578
 msgid "Block permissions file"
 msgstr ""
 
-#: includes/admin-page.php:510
+#: includes/admin-page.php:580
 msgid "Import…"
 msgstr ""
 
-#: includes/admin-page.php:660
+#: includes/admin-page.php:815
 msgid "You are not allowed to change block permissions."
 msgstr ""
 
-#: includes/class-plugin-updater.php:475
+#: includes/class-plugin-updater.php:744
+#: includes/class-plugin-updater.php:1114
+#: includes/class-plugin-updater.php:1149
 msgid "Security verification failed: the update manifest could not be loaded, so the package cannot be verified."
 msgstr ""
 
-#: includes/class-plugin-updater.php:482
+#: includes/class-plugin-updater.php:1121
 msgid "Security verification failed: the update manifest contains no SHA-256 checksum, so the package cannot be verified."
 msgstr ""
 
-#: includes/class-plugin-updater.php:492
+#. translators: %s: Error message from the failed download
+#: includes/class-plugin-updater.php:1161
 #, php-format
 msgid "Download failed: %s"
 msgstr ""
 
 #. translators: 1: expected SHA-256 hash, 2: calculated SHA-256 hash
-#: includes/class-plugin-updater.php:508
+#: includes/class-plugin-updater.php:1226
 #, php-format
 msgid "Security verification failed: Plugin checksum mismatch. Expected: %1$s, Got: %2$s"
 msgstr ""
