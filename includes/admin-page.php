@@ -305,6 +305,34 @@ if ( ! function_exists( function: 'jpkcom_allow_blocks_import_error_message' ) )
 
 }
 
+if ( ! function_exists( function: 'jpkcom_allow_blocks_save_error_message' ) ) {
+
+    /**
+     * Translated message for a known save error code.
+     *
+     * Same rule as {@see jpkcom_allow_blocks_import_error_message()}: the code
+     * travels through the query string, an unknown one shows nothing.
+     *
+     * @since 3.2.0
+     *
+     * @param string $code Error code produced by {@see jpkcom_allow_blocks_read_submission()}.
+     * @return string Translated message, or '' when the code is unknown.
+     */
+    function jpkcom_allow_blocks_save_error_message( string $code ): string {
+        $messages = array(
+            'incomplete' => sprintf(
+                /* translators: %d: value of the PHP setting max_input_vars. */
+                __( 'Nothing was saved: the form reached the server incomplete. This server accepts at most %d form fields (PHP setting max_input_vars). Please turn on JavaScript for this page, or raise the setting, and try again.', 'jpkcom-allow-blocks' ),
+                (int) ini_get( 'max_input_vars' )
+            ),
+            'invalid'    => __( 'Nothing was saved: the submitted block permissions could not be read. Please reload the page and try again.', 'jpkcom-allow-blocks' ),
+        );
+
+        return $messages[ $code ] ?? '';
+    }
+
+}
+
 if ( ! function_exists( function: 'jpkcom_allow_blocks_render_page' ) ) {
 
     /**
@@ -396,6 +424,45 @@ if ( ! function_exists( function: 'jpkcom_allow_blocks_render_page' ) ) {
                 </div>
             <?php endif; ?>
 
+            <?php
+            $save_error_code    = isset( $_GET['jpkcom-ab-save-error'] ) && is_string( $_GET['jpkcom-ab-save-error'] )
+                ? sanitize_key( wp_unslash( $_GET['jpkcom-ab-save-error'] ) )
+                : '';
+            $save_error_message = '' !== $save_error_code ? jpkcom_allow_blocks_save_error_message( $save_error_code ) : '';
+            ?>
+            <?php if ( '' !== $save_error_message ) : ?>
+                <div class="notice notice-error is-dismissible">
+                    <p><?php echo esc_html( $save_error_message ); ?></p>
+                </div>
+            <?php endif; ?>
+
+            <?php
+            /*
+             * Without the script every row sends one field per role plus its
+             * name (and "forget" for an unregistered one); 10 covers the rest
+             * of the form. PHP drops everything above max_input_vars.
+             */
+            $field_count = count( $rows ) * ( count( $roles ) + 2 ) + 10;
+            $field_limit = (int) ini_get( 'max_input_vars' );
+            ?>
+            <?php if ( $field_limit > 0 && $field_count > $field_limit ) : ?>
+                <noscript>
+                    <div class="notice notice-warning">
+                        <p>
+                            <?php
+                            echo esc_html(
+                                sprintf(
+                                    /* translators: %d: value of the PHP setting max_input_vars. */
+                                    __( 'This page has more form fields than the server accepts (PHP setting max_input_vars: %d). Without JavaScript the changes may be refused.', 'jpkcom-allow-blocks' ),
+                                    $field_limit
+                                )
+                            );
+                            ?>
+                        </p>
+                    </div>
+                </noscript>
+            <?php endif; ?>
+
             <?php jpkcom_allow_blocks_render_import_preview(); ?>
 
             <div class="jpkcom-ab-controls">
@@ -432,10 +499,11 @@ if ( ! function_exists( function: 'jpkcom_allow_blocks_render_page' ) ) {
                 </p>
             </div>
 
-            <form method="post" action="admin-post.php">
+            <form method="post" action="admin-post.php" class="jpkcom-ab-matrix-form">
                 <?php wp_nonce_field( 'jpkcom_allow_blocks_save', 'jpkcom_allow_blocks_nonce' ); ?>
                 <input type="hidden" name="action" value="jpkcom_allow_blocks_save" />
                 <input type="hidden" name="include_non_editing" value="<?php echo esc_attr( $include_non_editing ? '1' : '0' ); ?>" />
+                <input type="hidden" name="rendered_roles" value="<?php echo esc_attr( implode( ',', array_keys( $roles ) ) ); ?>" />
 
                 <?php submit_button( __( 'Save changes', 'jpkcom-allow-blocks' ), 'primary', 'jpkcom-ab-save-top' ); ?>
 
@@ -491,6 +559,8 @@ if ( ! function_exists( function: 'jpkcom_allow_blocks_render_page' ) ) {
                 </table>
 
                 <?php submit_button( __( 'Save changes', 'jpkcom-allow-blocks' ), 'primary', 'jpkcom-ab-save-bottom' ); ?>
+                <?php // Has to stay the last field: PHP cuts a form that is too long at the end, so its absence means rows are missing. ?>
+                <input type="hidden" name="form_complete" value="1" />
             </form>
 
             <h2><?php echo esc_html__( 'Import and export', 'jpkcom-allow-blocks' ); ?></h2>
@@ -655,6 +725,91 @@ if ( ! function_exists( function: 'jpkcom_allow_blocks_apply_form' ) ) {
 
 }
 
+if ( ! function_exists( function: 'jpkcom_allow_blocks_read_submission' ) ) {
+
+    /**
+     * Read the matrix out of a settings-screen submission, or refuse it.
+     *
+     * A checkbox that is missing means "blocked", so a form that lost fields on
+     * the way must never reach {@see jpkcom_allow_blocks_apply_form()}. PHP
+     * silently drops every field above `max_input_vars`. There are two ways in:
+     *
+     * - `matrix`, one JSON field built by assets/admin.js. A single field is
+     *   either there or not, whatever the number of blocks and roles.
+     * - One field per checkbox, when the script did not run. Accepted only with
+     *   `form_complete`, the last field of the form.
+     *
+     * Both name the roles that were on screen. A role that appeared since then
+     * has no checkboxes in the form and must not be read as "everything blocked".
+     *
+     * @since 3.2.0
+     *
+     * @param array<string,mixed> $form Submitted fields, unslashed.
+     * @return array{error:string,rendered:string[],roles:string[],allowed:array<string,array<string,mixed>>,forget:array<string,mixed>}
+     *         `error` is '' or a code for {@see jpkcom_allow_blocks_save_error_message()}.
+     */
+    function jpkcom_allow_blocks_read_submission( array $form ): array {
+        $refuse = static fn( string $code ): array => array(
+            'error'    => $code,
+            'rendered' => array(),
+            'roles'    => array(),
+            'allowed'  => array(),
+            'forget'   => array(),
+        );
+
+        $strings = static fn( mixed $value ): bool => is_array( $value ) && $value === array_filter( $value, 'is_string' );
+
+        if ( isset( $form['matrix'] ) ) {
+            $matrix = is_string( $form['matrix'] ) ? json_decode( $form['matrix'], true ) : null;
+
+            if (
+                ! is_array( $matrix )
+                || ! $strings( $matrix['rendered'] ?? null )
+                || ! $strings( $matrix['roles'] ?? null )
+                || ! $strings( $matrix['forget'] ?? null )
+                || ! is_array( $matrix['allowed'] ?? null )
+            ) {
+                return $refuse( 'invalid' );
+            }
+
+            $allowed = array();
+
+            foreach ( $matrix['roles'] as $role ) {
+                if ( ! $strings( $matrix['allowed'][ $role ] ?? null ) ) {
+                    return $refuse( 'invalid' );
+                }
+
+                $allowed[ $role ] = array_fill_keys( $matrix['allowed'][ $role ], '1' );
+            }
+
+            return array(
+                'error'    => '',
+                'rendered' => array_values( $matrix['rendered'] ),
+                'roles'    => array_values( $matrix['roles'] ),
+                'allowed'  => $allowed,
+                'forget'   => array_fill_keys( $matrix['forget'], '1' ),
+            );
+        }
+
+        if (
+            ! isset( $form['form_complete'], $form['rendered_roles'] )
+            || ! is_string( $form['rendered_roles'] )
+            || ! $strings( $form['rendered'] ?? null )
+        ) {
+            return $refuse( 'incomplete' );
+        }
+
+        return array(
+            'error'    => '',
+            'rendered' => array_values( $form['rendered'] ),
+            'roles'    => array_values( array_filter( explode( ',', $form['rendered_roles'] ), 'strlen' ) ),
+            'allowed'  => is_array( $form['allowed'] ?? null ) ? array_filter( $form['allowed'], 'is_array' ) : array(),
+            'forget'   => is_array( $form['forget'] ?? null ) ? $form['forget'] : array(),
+        );
+    }
+
+}
+
 add_action( 'admin_post_jpkcom_allow_blocks_save', static function (): void {
     if ( ! current_user_can( 'manage_options' ) ) {
         wp_die( esc_html__( 'You are not allowed to change block permissions.', 'jpkcom-allow-blocks' ), '', array( 'response' => 403 ) );
@@ -662,38 +817,34 @@ add_action( 'admin_post_jpkcom_allow_blocks_save', static function (): void {
 
     check_admin_referer( 'jpkcom_allow_blocks_save', 'jpkcom_allow_blocks_nonce' );
 
-    $rendered = isset( $_POST['rendered'] ) && is_array( $_POST['rendered'] )
-        ? array_map( 'sanitize_text_field', wp_unslash( $_POST['rendered'] ) )
-        : array();
+    $page_url   = admin_url( 'themes.php?page=' . jpkcom_allow_blocks_menu_slug() );
+    $submission = jpkcom_allow_blocks_read_submission( wp_unslash( $_POST ) );
 
-    $allowed = isset( $_POST['allowed'] ) && is_array( $_POST['allowed'] )
-        ? wp_unslash( $_POST['allowed'] )
-        : array();
-
-    $forget = isset( $_POST['forget'] ) && is_array( $_POST['forget'] )
-        ? wp_unslash( $_POST['forget'] )
-        : array();
+    if ( '' !== $submission['error'] ) {
+        wp_safe_redirect( add_query_arg( 'jpkcom-ab-save-error', $submission['error'], $page_url ) );
+        exit;
+    }
 
     /*
      * The role set used to compute the diff must match what was rendered
      * exactly, or saving would drop settings for roles the form never
-     * showed. The hidden field carries the same value the page was
-     * rendered with.
+     * showed - or block everything for a role that was added while the form
+     * was open. A role that is no longer offered is left alone as well.
      */
     $include_non_editing = isset( $_POST['include_non_editing'] ) && '1' === $_POST['include_non_editing'];
-    $roles                = array_keys( jpkcom_allow_blocks_editable_roles( $include_non_editing ) );
+    $roles               = array_keys( jpkcom_allow_blocks_editable_roles( $include_non_editing ) );
 
     jpkcom_allow_blocks_save_settings(
         jpkcom_allow_blocks_apply_form(
             jpkcom_allow_blocks_get_settings(),
-            $rendered,
-            is_array( $allowed ) ? $allowed : array(),
-            is_array( $forget ) ? $forget : array(),
-            $roles
+            array_map( 'sanitize_text_field', $submission['rendered'] ),
+            $submission['allowed'],
+            $submission['forget'],
+            array_values( array_intersect( $roles, $submission['roles'] ) )
         )
     );
 
-    wp_safe_redirect( add_query_arg( 'jpkcom-ab-saved', '1', admin_url( 'themes.php?page=' . jpkcom_allow_blocks_menu_slug() ) ) );
+    wp_safe_redirect( add_query_arg( 'jpkcom-ab-saved', '1', $page_url ) );
     exit;
 } );
 

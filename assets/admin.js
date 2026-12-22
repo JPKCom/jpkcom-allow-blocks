@@ -72,6 +72,53 @@
 	} );
 
 	/*
+	 * Send the matrix as one JSON field instead of one field per checkbox. PHP
+	 * drops every field above max_input_vars (1000 by default), and a missing
+	 * checkbox means "blocked". The form itself stays unchanged, so the server
+	 * still understands it when this does not run.
+	 */
+	var matrixForm = document.querySelector( '.jpkcom-ab-matrix-form' );
+
+	if ( matrixForm ) {
+		matrixForm.addEventListener( 'formdata', function ( event ) {
+			var data   = event.formData;
+			var matrix = { rendered: [], roles: [], allowed: {}, forget: [] };
+
+			table.querySelectorAll( 'thead [data-role]' ).forEach( function ( cell ) {
+				var role = cell.getAttribute( 'data-role' );
+
+				matrix.roles.push( role );
+				matrix.allowed[ role ] = [];
+			} );
+
+			rows.forEach( function ( row ) {
+				var name   = row.querySelector( '[name="rendered[]"]' ).value;
+				var forget = row.querySelector( '[name^="forget["]' );
+
+				matrix.rendered.push( name );
+
+				if ( forget && forget.checked ) {
+					matrix.forget.push( name );
+				}
+
+				row.querySelectorAll( 'td[data-role]' ).forEach( function ( cell ) {
+					if ( cell.querySelector( 'input[type="checkbox"]' ).checked ) {
+						matrix.allowed[ cell.getAttribute( 'data-role' ) ].push( name );
+					}
+				} );
+			} );
+
+			Array.from( data.keys() ).forEach( function ( key ) {
+				if ( /^(rendered|allowed|forget)\[/.test( key ) ) {
+					data.delete( key );
+				}
+			} );
+
+			data.set( 'matrix', JSON.stringify( matrix ) );
+		} );
+	}
+
+	/*
 	 * The "show all roles" checkbox lives in its own small GET form so its
 	 * state round-trips through the query string: submitting it re-renders
 	 * the page with the requested role set, and the save form below reads
