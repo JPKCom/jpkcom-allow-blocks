@@ -215,6 +215,8 @@ custom form by hand, submitted to `admin-post.php`.
   roles the form never showed.
 - **Search, category filter and per-role column toggles** run client-side
   in `assets/admin.js` — plain browser JS, no build step, no dependency.
+  The search listens to `input`, not `keyup`: the clear button of a search
+  field and pasting with the mouse fire no key event.
   Every listener is guarded on the presence of `.jpkcom-ab-table`, so the
   script is inert if it is ever enqueued somewhere else. This is why the
   save logic below cannot simply diff "every rendered row": rows can be
@@ -235,28 +237,36 @@ Block names the form did not render **keep whatever they already had**.
 Since the search box and category filter only hide table rows in the
 browser — they never remove the corresponding `rendered[]` input — a
 filtered view still submits every row, so this rule is really about API
-callers or a truncated form, not the shipped UI. It still matters: any
+callers, not the shipped UI (a truncated form is refused, see below). Any
 future rendering that legitimately omits rows (pagination, a role-scoped
 view) must not wipe the settings for the rows it did not draw, and this is
 the mechanism that guarantees that.
 
-### `max_input_vars` and very large sites
+### `max_input_vars`: the matrix travels as one field
 
-Each row contributes roughly one checkbox per rendered role plus a hidden
-`rendered[]` input; 168 registered blocks × 5 roles alone is already close
-to 1000 fields, PHP's default `max_input_vars`. Past that limit PHP
-silently truncates `$_POST` — it does not error. Because the diff is taken
-over the rendered rows only (see above), a **fully** truncated-away row is
-harmless: it never appears in `rendered[]`, so it is treated exactly like a
-row the search filter hid, and keeps its previous setting. What is not
-safe is a row truncated **in the middle** — its `rendered[]` input survives
-but one or more of its trailing `allowed[role][...]` checkboxes for later
-roles do not, which reads as "unticked" and therefore blocks that block for
-those roles even though the administrator never touched that cell. Sites
-with enough blocks and roles that this boundary can fall mid-row should
-raise `max_input_vars` in `php.ini` (or via `ini_set()` early enough to take
-effect); the plugin does not attempt to detect or chunk around the limit
-itself.
+One field per checkbox plus `rendered[]` is `blocks x (roles + 1)` fields.
+WordPress 7.2 with WooCommerce has 292 blocks and 4 roles, about 1,470
+fields; PHP's default `max_input_vars` is 1000, and PHP drops the rest without
+an error. Up to 3.1.5 the unchanged form then stored the block at the cut as
+blocked for three roles and lost every change below it, while the page
+reported success.
+
+- **`matrix`** (since 3.2.0): `assets/admin.js` listens to the form's
+  `formdata` event, removes `rendered[]`, `allowed[...]` and `forget[...]` and
+  adds one JSON field: `{ rendered: [], roles: [], allowed: { role: [] },
+  forget: [] }`. The DOM is not touched, so the page still works after the back
+  button. Eight fields are sent, whatever the size.
+- **Fallback without the script:** the fields as before, accepted only with
+  `form_complete`, which **must stay the last field of the form** (after the
+  second submit button). PHP cuts at the end, so its absence means rows are
+  missing. A `<noscript>` notice announces the limit in advance.
+- `jpkcom_allow_blocks_read_submission()` turns both into the same structure or
+  returns an error code (`incomplete`, `invalid`); then nothing is written and
+  the redirect carries `jpkcom-ab-save-error=<code>`. A JSON field in which a
+  listed role has no list is invalid, not "everything blocked".
+- Both name the **roles that were rendered** (`rendered_roles` / `roles`), and
+  only those are processed. A role that appeared while the form was open has no
+  checkboxes in it and used to be read as "every block denied".
 
 ---
 
@@ -560,6 +570,12 @@ module directly, and asserts against its functions:
   returns for each rejection path, and that its `rejected` count matches
   the number of invalid entries in the file.
 
+- `tests/test-save-form.php` — the save handler itself: renders the page,
+  submits what a browser would submit, optionally cut at `max_input_vars` (at
+  every position within a row and at the end), and compares the stored
+  permissions. Also the JSON field, broken JSON and roles added while the form
+  was open. 29 cases, 12 of them red against 3.1.5.
+
 `tests/fixture-kill-switch.php` is **not** a suite and is deliberately not named
 `test-*.php`, so neither CI nor the loop below picks it up. It exists to be run
 as a subprocess by `test-abilities.php`'s kill-switch checks: it stubs the gate's
@@ -573,10 +589,12 @@ Run them all locally:
 for t in tests/test-*.php; do php "$t" || echo "FAILED: $t"; done
 ```
 
-Not covered by this harness: the `admin_post_*` handlers themselves (they
-need `check_admin_referer()`, `$_FILES`, `wp_die()`, real nonces) and the
-settings screen's client-side JS. Both need a real WordPress instance to
-exercise end to end.
+Not covered by this harness: the import and export `admin_post_*` handlers (they
+need `$_FILES`, `wp_die()`, real nonces) and the settings screen's client-side
+JS. Both need a real WordPress instance to exercise end to end. For 3.2.0 the
+JS was run in Chromium on WordPress 7.2 with WooCommerce and
+`max_input_vars` 1000: saving with and without JavaScript, after the back
+button, with an active filter, and the search field's clear button.
 
 ---
 
