@@ -739,6 +739,10 @@ if ( ! function_exists( function: 'jpkcom_allow_blocks_read_submission' ) ) {
      * - One field per checkbox, when the script did not run. Accepted only with
      *   `form_complete`, the last field of the form.
      *
+     * A form without `rendered_roles`, one of the first fields, was not cut at
+     * the end: the page was opened before the update to 3.2.0. Reloading it
+     * helps, JavaScript or a higher limit would not.
+     *
      * Both name the roles that were on screen. A role that appeared since then
      * has no checkboxes in the form and must not be read as "everything blocked".
      *
@@ -791,11 +795,11 @@ if ( ! function_exists( function: 'jpkcom_allow_blocks_read_submission' ) ) {
             );
         }
 
-        if (
-            ! isset( $form['form_complete'], $form['rendered_roles'] )
-            || ! is_string( $form['rendered_roles'] )
-            || ! $strings( $form['rendered'] ?? null )
-        ) {
+        if ( ! is_string( $form['rendered_roles'] ?? null ) ) {
+            return $refuse( 'invalid' );
+        }
+
+        if ( ! isset( $form['form_complete'] ) || ! $strings( $form['rendered'] ?? null ) ) {
             return $refuse( 'incomplete' );
         }
 

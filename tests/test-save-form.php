@@ -267,6 +267,16 @@ site( 293, $roles, $start );
 check( 'a large form is accepted when the server takes all of it', submit( untick( $fields, array( 'author shop/block-293' ) ), 5000 ), 'jpkcom-ab-saved=1' );
 check( 'and stored completely', denied(), array( 'author' => array( 'shop/block-010', 'shop/block-293' ) ) );
 
+/* --- a page that was opened before the update ---------------------------------- */
+
+// 3.1.5 rendered neither of these fields. With and without a cut at the end.
+$old = array_values( array_filter( $fields, static fn( array $field ): bool => ! in_array( $field[0], array( 'rendered_roles', 'form_complete' ), true ) ) );
+foreach ( array( 'complete' => 5000, 'cut' => 1000 ) as $label => $limit ) {
+    site( 293, $roles, $start );
+    check( "a {$label} form from before the update asks to reload the page", submit( $old, $limit ), 'jpkcom-ab-save-error=invalid' );
+    check( '  and changes nothing', denied(), $start );
+}
+
 /* --- the JSON field --------------------------------------------------------- */
 
 site( 293, $roles, $start );
@@ -306,6 +316,7 @@ check( 'the JSON field carries "forget this block"', denied(), array() );
 
 if ( function_exists( 'jpkcom_allow_blocks_save_error_message' ) ) {
     check( 'both error codes have a message', array( '' !== jpkcom_allow_blocks_save_error_message( 'incomplete' ), '' !== jpkcom_allow_blocks_save_error_message( 'invalid' ) ), array( true, true ) );
+    check( 'the one for an old page says to reload it', str_contains( jpkcom_allow_blocks_save_error_message( 'invalid' ), 'reload the page' ), true );
     check( 'an unknown code has none', jpkcom_allow_blocks_save_error_message( 'x' ), '' );
 }
 

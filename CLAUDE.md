@@ -264,6 +264,9 @@ reported success.
   returns an error code (`incomplete`, `invalid`); then nothing is written and
   the redirect carries `jpkcom-ab-save-error=<code>`. A JSON field in which a
   listed role has no list is invalid, not "everything blocked".
+- A form without `rendered_roles` is `invalid` ("reload the page"), not
+  `incomplete`: the field stands at the start, so no limit cuts it off. It is
+  missing when the page was opened before the update to 3.2.0.
 - Both name the **roles that were rendered** (`rendered_roles` / `roles`), and
   only those are processed. A role that appeared while the form was open has no
   checkboxes in it and used to be read as "every block denied".
@@ -574,7 +577,8 @@ module directly, and asserts against its functions:
   submits what a browser would submit, optionally cut at `max_input_vars` (at
   every position within a row and at the end), and compares the stored
   permissions. Also the JSON field, broken JSON and roles added while the form
-  was open. 29 cases, 12 of them red against 3.1.5.
+  was open, and a form opened before the update. 34 cases, 15 of them red
+  against 3.1.5.
 
 `tests/fixture-kill-switch.php` is **not** a suite and is deliberately not named
 `test-*.php`, so neither CI nor the loop below picks it up. It exists to be run
