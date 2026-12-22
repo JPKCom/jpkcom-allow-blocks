@@ -57,7 +57,8 @@
 	}
 
 	if ( searchField ) {
-		searchField.addEventListener( 'keyup', applyFilters );
+		// 'input' rather than 'keyup': it also fires for the clear button and for pasting with the mouse.
+		searchField.addEventListener( 'input', applyFilters );
 	}
 
 	if ( categoryField ) {
