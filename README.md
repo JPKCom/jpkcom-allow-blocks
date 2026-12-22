@@ -3,7 +3,7 @@
 **Plugin Name:** JPKCom Allow Block Types  
 **Plugin URI:** https://github.com/JPKCom/jpkcom-allow-blocks  
 **Description:** Only allow certain types of blocks in Gutenberg for non admins.  
-**Version:** 3.1.5  
+**Version:** 3.2.0  
 **Author:** Jean Pierre Kolb <jpk@jpkc.com>  
 **Author URI:** https://www.jpkc.com  
 **Contributors:** JPKCom  
@@ -11,7 +11,7 @@
 **Requires at least:** 7.0  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
-**Stable tag:** 3.1.5  
+**Stable tag:** 3.2.0  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Update URI:** https://github.com/JPKCom/jpkcom-allow-blocks
@@ -84,7 +84,7 @@ For more details on WordPress' built-in block types visit: https://developer.wor
 
 ## Changelog
 
-### 3.2.0 (unreleased)
+### 3.2.0
 * **Please check your block permissions once after this update** if the site has many blocks or roles, for example every site with WooCommerce. Saving the page there could block blocks nobody had unticked (see below), and an update cannot tell these entries from intended ones. Look for unticked boxes under **Appearance → Block permissions**, especially around the row where the table was cut off
 * Fixed: with more than about 1,000 checkboxes, PHP dropped the end of the form (`max_input_vars`, 1000 by default). The page reported success, but changes in the lower rows were lost and the row at the cut was stored as blocked for the remaining roles. The table is now sent as a single field. Without JavaScript an incomplete form is refused with an error message, and nothing is changed. A page that was open during the update has to be reloaded before saving; the message says so
 * Fixed: a role that was added while the page was open (for example by activating WooCommerce) had every block blocked when the page was saved
