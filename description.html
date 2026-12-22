@@ -18,6 +18,11 @@ brings them back for sites with custom roles.</p>
 <p>A search box, a category filter and per-role column toggles narrow
 the table down without a page reload — useful once the list runs into
 the hundreds of rows on a site with many block plugins.</p>
+<p>The page works on sites with many blocks and roles whatever the PHP
+setting <code>max_input_vars</code> is, because the browser sends the
+whole table as one field. Only with JavaScript turned off is every
+checkbox a form field of its own; if the server then accepts fewer
+fields than the page has, nothing is saved and the page says so.</p>
 <p>The restriction only affects the block editor’s inserter. It is not a
 security or content-validation boundary.</p>
 <h3 id="export-and-import">Export and import</h3>

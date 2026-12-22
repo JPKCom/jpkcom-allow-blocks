@@ -150,7 +150,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_JPKCOM_ALLOW_BLOCKS_VERSION">JPKCOM_ALLOW_BLOCKS_VERSION</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;3.1.5&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;3.2.0&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -326,6 +326,13 @@
 <dd>Translated message for a known import error code.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_allow_blocks_save_error_message">jpkcom_allow_blocks_save_error_message()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Translated message for a known save error code.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_allow_blocks_render_page">jpkcom_allow_blocks_render_page()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -338,6 +345,13 @@
                                 &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Compute new settings from a settings-screen submission.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -function -">
+    <a class="" href="namespaces/default.html#function_jpkcom_allow_blocks_read_submission">jpkcom_allow_blocks_read_submission()</a>
+    <span>
+                                &nbsp;: array{error: string, rendered: string[], roles: string[], allowed: array<string,array<string,mixed>>, forget: array<string,mixed>}    </span>
+</dt>
+<dd>Read the matrix out of a settings-screen submission, or refuse it.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="" href="namespaces/default.html#function_jpkcom_allow_blocks_is_exempt">jpkcom_allow_blocks_is_exempt()</a>
@@ -554,7 +568,7 @@
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">JPKCOM_ALLOW_BLOCKS_VERSION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;3.1.5&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;3.2.0&#039;</span>
 </code>
 
 
@@ -1956,6 +1970,69 @@ something generic.</p>
 
 </article>
                     <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_allow_blocks_save_error_message">
+        jpkcom_allow_blocks_save_error_message()
+        <a href="namespaces/default.html#function_jpkcom_allow_blocks_save_error_message" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-page.php"><a href="files/includes-admin-page.html"><abbr title="includes/admin-page.php">admin-page.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">321</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Translated message for a known save error code.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_allow_blocks_save_error_message</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$code</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+        <section class="phpdocumentor-description"><p>Same rule as <a href="namespaces/default.html#function_jpkcom_allow_blocks_import_error_message"><abbr title="\jpkcom_allow_blocks_import_error_message()">jpkcom_allow_blocks_import_error_message()</abbr></a>: the code
+travels through the query string, an unknown one shows nothing.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$code</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Error code produced by <a href="namespaces/default.html#function_jpkcom_allow_blocks_read_submission"><abbr title="\jpkcom_allow_blocks_read_submission()">jpkcom_allow_blocks_read_submission()</abbr></a>.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_allow_blocks_save_error_message_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_allow_blocks_save_error_message_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">3.2.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Translated message, or '' when the code is unknown.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
     <h4 class="phpdocumentor-element__name" id="function_jpkcom_allow_blocks_render_page">
         jpkcom_allow_blocks_render_page()
         <a href="namespaces/default.html#function_jpkcom_allow_blocks_render_page" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1964,7 +2041,7 @@ something generic.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-page.php"><a href="files/includes-admin-page.html"><abbr title="includes/admin-page.php">admin-page.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">322</span>
+    <span class="phpdocumentor-element-found-in__line">350</span>
 
     </aside>
 
@@ -2009,7 +2086,7 @@ rather than the stored deny list.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-page.php"><a href="files/includes-admin-page.html"><abbr title="includes/admin-page.php">admin-page.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">570</span>
+    <span class="phpdocumentor-element-found-in__line">640</span>
 
     </aside>
 
@@ -2125,6 +2202,81 @@ which always reaches every role already present in
         <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>New settings, not yet stored.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article class="phpdocumentor-element -function - ">
+    <h4 class="phpdocumentor-element__name" id="function_jpkcom_allow_blocks_read_submission">
+        jpkcom_allow_blocks_read_submission()
+        <a href="namespaces/default.html#function_jpkcom_allow_blocks_read_submission" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/admin-page.php"><a href="files/includes-admin-page.html"><abbr title="includes/admin-page.php">admin-page.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">755</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Read the matrix out of a settings-screen submission, or refuse it.</p>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility"></span>
+                    <span class="phpdocumentor-signature__name">jpkcom_allow_blocks_read_submission</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$form</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array{error: string, rendered: string[], roles: string[], allowed: array<string,array<string,mixed>>, forget: array<string,mixed>}</span></code>
+
+        <section class="phpdocumentor-description"><p>A checkbox that is missing means &quot;blocked&quot;, so a form that lost fields on
+the way must never reach <a href="namespaces/default.html#function_jpkcom_allow_blocks_apply_form"><abbr title="\jpkcom_allow_blocks_apply_form()">jpkcom_allow_blocks_apply_form()</abbr></a>. PHP
+silently drops every field above <code class="prettyprint">max_input_vars</code>. There are two ways in:</p>
+<ul>
+<li><code class="prettyprint">matrix</code>, one JSON field built by assets/admin.js. A single field is
+either there or not, whatever the number of blocks and roles.</li>
+<li>One field per checkbox, when the script did not run. Accepted only with
+<code class="prettyprint">form_complete</code>, the last field of the form.</li>
+</ul>
+<p>A form without <code class="prettyprint">rendered_roles</code>, one of the first fields, was not cut at
+the end: the page was opened before the update to 3.2.0. Reloading it
+helps, JavaScript or a higher limit would not.</p>
+<p>Both name the roles that were on screen. A role that appeared since then
+has no checkboxes in the form and must not be read as &quot;everything blocked&quot;.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$form</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Submitted fields, unslashed.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="function_jpkcom_allow_blocks_read_submission_tags">
+        Tags
+        <a href="namespaces/default.html#function_jpkcom_allow_blocks_read_submission_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">since</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                            <span class="phpdocumentor-tag-link">3.2.0</span>
+                                                                                                        
+                                    </dd>
+                        </dl>
+
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array{error: string, rendered: string[], roles: string[], allowed: array<string,array<string,mixed>>, forget: array<string,mixed>}</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p><code class="prettyprint">error</code> is '' or a code for <a href="namespaces/default.html#function_jpkcom_allow_blocks_save_error_message"><abbr title="\jpkcom_allow_blocks_save_error_message()">jpkcom_allow_blocks_save_error_message()</abbr></a>.</p>
 </section>
 
             </section>
@@ -3359,11 +3511,13 @@ blocks nothing, so it empties the intersection.</p>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_merge_import">jpkcom_allow_blocks_merge_import()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_option_name">jpkcom_allow_blocks_option_name()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_parse_import">jpkcom_allow_blocks_parse_import()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_read_submission">jpkcom_allow_blocks_read_submission()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_register_abilities">jpkcom_allow_blocks_register_abilities()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_register_ability_category">jpkcom_allow_blocks_register_ability_category()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_render_import_preview">jpkcom_allow_blocks_render_import_preview()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_render_page">jpkcom_allow_blocks_render_page()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_sanitize_settings">jpkcom_allow_blocks_sanitize_settings()</a></li>
+                                                    <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_save_error_message">jpkcom_allow_blocks_save_error_message()</a></li>
                                                     <li class=""><a href="namespaces/default.html#function_jpkcom_allow_blocks_save_settings">jpkcom_allow_blocks_save_settings()</a></li>
                                             </ul>
                 </li>
